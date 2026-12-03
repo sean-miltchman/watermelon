@@ -89,7 +89,7 @@ $('#predict-form').addEventListener('submit', async (event) => {
   error.hidden = true;
   status.hidden = false;
   status.textContent = 'Loading the model on your device… First use may take a moment.';
-  predict.textContent = 'Exploring your melon…';
+  predict.textContent = 'Predicting…';
   try {
     runtimePromise ||= loadRuntime().catch((failure) => { runtimePromise = undefined; throw failure; });
     const { ort, session, forest } = await runtimePromise;
@@ -117,7 +117,7 @@ $('#predict-form').addEventListener('submit', async (event) => {
     busy = false;
     for (const element of [predict, camera, upload, $('#take-photo'), $('#upload-photo'), $('#remove-photo')]) element.disabled = false;
     status.hidden = true;
-    predict.textContent = 'Explore this melon';
+    predict.textContent = 'Predict rating';
   }
 });
 
