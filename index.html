@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153e35">
+  <meta name="description" content="A little insight before the first slice. Explore an experimental watermelon photo rating, right in your browser.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Watermelon">
+  <title>Watermelon — Before the first slice</title>
+  <link rel="icon" href="./assets/logo.webp">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/app.css">
+  <script src="./assets/app.js" type="module"></script>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M8 5 9.5 3h5L16 5h3a2 2 0 0 1 2 2v12H3V7a2 2 0 0 1 2-2Z"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1"/><path d="m3 17 5-5 4 4 4-6 5 6"/></symbol>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M20 4C7 2 2 9 7 16s16-1 13-12Z"/><path d="m4 21 11-12"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9S4 17 4 12V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  </defs></svg>
+  <div class="app-shell">
+    <header class="header">
+      <a class="brand" href="#scan" aria-label="Watermelon home"><span class="brand-mark" aria-hidden="true"><img src="./assets/logo.webp" alt=""></span>watermelon<span class="brand-period">.</span></a>
+      <span class="prototype">THE PHOTO PROJECT</span>
+    </header>
+    <main>
+      <section id="scan" class="scan-section" aria-labelledby="headline">
+        <div class="intro">
+          <span class="eyebrow"><span class="small-line"></span> GOOD TASTE STARTS WITH CURIOSITY</span>
+          <h1 id="headline">Before the<br>first <span>slice.</span></h1>
+          <p>A photo. A little science.<br>A new way to explore your watermelon.</p>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 360 270" fill="none"><ellipse cx="183" cy="237" rx="121" ry="13" fill="#153e35" opacity=".08"/><g transform="rotate(-14 175 130)"><path d="M35 89a140 140 0 0 0 280 0Z" fill="#1e5440"/><path d="M43 89a132 132 0 0 0 264 0Z" fill="#9ecb87"/><path d="M51 89a124 124 0 0 0 248 0Z" fill="#f0f3c7"/><path d="M59 89a116 116 0 0 0 232 0Z" fill="#ee737d"/><path d="M66 89a109 109 0 0 0 218 0Z" fill="#ed6474"/><g fill="#4c3034"><ellipse cx="98" cy="119" rx="3.5" ry="7" transform="rotate(-40 98 119)"/><ellipse cx="139" cy="117" rx="3.5" ry="7" transform="rotate(-17 139 117)"/><ellipse cx="181" cy="122" rx="3.5" ry="7"/><ellipse cx="221" cy="115" rx="3.5" ry="7" transform="rotate(24 221 115)"/><ellipse cx="257" cy="114" rx="3.5" ry="7" transform="rotate(40 257 114)"/><ellipse cx="124" cy="155" rx="3.5" ry="7" transform="rotate(-31 124 155)"/><ellipse cx="168" cy="168" rx="3.5" ry="7"/><ellipse cx="215" cy="158" rx="3.5" ry="7" transform="rotate(30 215 158)"/></g></g><path d="M286 48c-13-17-7-31 9-34 7 15 5 25-9 34Z" fill="#7d9e65"/><path d="m307 66 13-7m-12 21 17 3M59 53l-8-9" stroke="#7d9e65" stroke-width="2" stroke-linecap="round"/><circle cx="47" cy="69" r="3" fill="#ee737d"/></svg>
+            <span class="art-caption">A FRESH PERSPECTIVE</span>
+          </div>
+        </div>
+        <section class="scan-card" aria-labelledby="scan-title">
+          <div class="card-heading"><div><span class="eyebrow">LET’S TAKE A LOOK</span><h2 id="scan-title">Meet your melon.</h2></div><span class="step-label">PHOTO / 01</span></div>
+          <form id="predict-form">
+            <div class="photo-zone" id="photo-zone">
+              <div id="placeholder"><div class="viewfinder"><svg class="icon"><use href="#camera"/></svg></div><strong>Your next discovery starts here</strong><p>Photograph the whole melon<br>or its creamy field spot.</p></div>
+              <img id="preview" alt="Your selected watermelon" hidden>
+              <span class="photo-tag" id="photo-tag" hidden>PHOTO READY</span>
+            </div>
+            <input class="file-input" id="camera-input" type="file" accept="image/*" capture="environment" aria-label="Take a watermelon photo">
+            <input class="file-input" id="upload-input" type="file" accept="image/*" aria-label="Upload a watermelon photo">
+            <div class="photo-actions"><button class="button primary" type="button" id="take-photo"><svg class="icon"><use href="#camera"/></svg>Take a photo</button><button class="button secondary" type="button" id="upload-photo"><svg class="icon"><use href="#upload"/></svg>Upload photo</button></div>
+            <div class="photo-details" id="photo-details" hidden><span id="filename"></span><button type="button" id="remove-photo">Remove</button></div>
+            <p class="file-hint" id="file-hint">One exterior photo · Up to 10 MB</p>
+            <button class="button predict-button" id="predict-button" type="submit" hidden>Explore this melon</button>
+            <p id="status" role="status" hidden></p><p id="error" role="alert" hidden></p>
+          </form>
+          <section id="result" aria-labelledby="result-title" tabindex="-1" hidden><span class="eyebrow">YOUR PHOTO’S PREDICTION</span><h3 id="result-title">A little food for thought.</h3><p class="score"><span id="rating"></span><span>/ 10</span></p><div class="score-track" aria-hidden="true"><span id="score-fill"></span></div><p>Estimated “would buy again” rating</p><p class="result-note">An experimental prediction of the collector’s personal rating. It doesn’t measure sweetness or guarantee quality.</p><button type="button" class="text-button" id="try-again">Try another melon</button></section>
+          <p class="privacy"><svg class="icon"><use href="#shield"/></svg>Your photo stays on your device.</p>
+        </section>
+        <div class="photo-tip"><svg class="icon"><use href="#leaf"/></svg><p><strong>A better photo, a better starting point.</strong><br>Use natural light, keep the melon in focus, and skip filters.</p></div>
+      </section>
+      <section id="model" class="model-section" aria-labelledby="model-title">
+        <div class="section-heading"><span class="eyebrow">A PEEK UNDER THE RIND</span><h2 id="model-title">Small dataset.<br>Honest science.</h2><p>This is a learning project exploring whether a watermelon’s outside can help predict a personal taste rating.</p></div>
+        <div class="stats"><div><strong>23</strong><span>development melons</span></div><div><strong>46</strong><span>exterior photos</span></div><div><strong>1–10</strong><span>rating scale</span></div></div>
+        <div class="model-note"><svg class="icon"><use href="#info"/></svg><div><strong>Still growing, still learning.</strong><p>In preliminary validation, the random forest’s average error was 1.935 points out of 10. Predicting the training average did better, at 1.783 points. These are development results, not final test accuracy.</p></div></div>
+        <details><summary>How the model works<span>+</span></summary><div class="detail-content"><p>A frozen, pretrained MobileNetV3-Small extracts visual features from a single photo. A random forest with 300 trees uses those features to estimate the collector’s “would buy again” rating.</p><p>The prototype uses fixed settings: maximum tree depth 3, minimum 2 samples per leaf, and square-root feature selection. Predictions are rounded to whole numbers from 1 to 10.</p></div></details>
+        <details><summary>What went into training<span>+</span></summary><div class="detail-content"><p>23 independent development melons, with a whole-melon photo and field-spot photo for each. The 46 photos are not 46 independent melons.</p><p>Cut-face photos, tasting notes, sweetness scores, crunch scores, folder labels, and audio are not used as prediction inputs in this demo.</p></div></details>
+        <details><summary>How it was evaluated<span>+</span></summary><div class="detail-content"><p>Leave-one-melon-out validation: both photos of one melon are held out while the model learns from the others. This repeats for all 23 melons, and each melon has equal weight.</p><div class="table-wrap"><table><caption>Preliminary average error · lower is better</caption><thead><tr><th scope="col">Method</th><th scope="col">Error / 10</th></tr></thead><tbody><tr><td>Training average</td><td>1.783</td></tr><tr><td>Random forest</td><td>1.935</td></tr><tr><td>Ridge regression</td><td>2.739</td></tr><tr><td>Random guessing</td><td>2.926</td></tr></tbody></table></div><p>Next steps: tune at 30 development melons, then evaluate on 5 additional reserved melons at 35 total.</p></div></details>
+        <details><summary>Your photo &amp; your privacy<span>+</span></summary><div class="detail-content"><p>The photo is processed locally in your browser. It is not uploaded, saved to the training collection, or kept in a scan history. The model and its runtime download on first use, so you need an internet connection.</p><p>For an app-like shortcut on iPhone, open this website in Safari, tap Share, then Add to Home Screen.</p></div></details>
+      </section>
+      <footer><a class="brand footer-brand" href="#scan">watermelon<span class="brand-period">.</span></a><p>Made with curiosity. Best enjoyed by the slice.</p><span>IMAGE-ONLY RESEARCH PROTOTYPE</span></footer>
+    </main>
+    <nav class="bottom-nav" aria-label="Main navigation"><a href="#scan" class="active" id="scan-nav" aria-current="location"><svg class="icon"><use href="#camera"/></svg><span>Scan a melon</span></a><a href="#model" id="model-nav"><svg class="icon"><use href="#info"/></svg><span>About the model</span></a></nav>
+  </div>
+</body>
+</html>
