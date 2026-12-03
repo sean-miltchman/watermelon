@@ -72,7 +72,7 @@ async function loadRuntime() {
   ort.env.wasm.numThreads = 1; // GitHub Pages does not provide cross-origin isolation.
   const [session, response] = await Promise.all([
     ort.InferenceSession.create(new URL('./features.onnx', import.meta.url).href, { executionProviders: ['wasm'] }),
-    fetch(new URL('./forest.json', import.meta.url)),
+    fetch(new URL('./forest.json?v=836502e5b947', import.meta.url)),
   ]);
   if (!response.ok) throw new Error('The model files could not be downloaded. Please try again.');
   const forest = await response.json();

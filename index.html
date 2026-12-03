@@ -12,8 +12,8 @@
   <link rel="icon" href="./assets/logo.webp">
   <link rel="apple-touch-icon" href="./assets/icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./assets/app.css">
-  <script src="./assets/app.js" type="module"></script>
+  <link rel="stylesheet" href="./assets/app.css?v=836502e5b947">
+  <script src="./assets/app.js?v=836502e5b947" type="module"></script>
 </head>
 <body>
   <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -55,11 +55,11 @@
       </section>
       <section id="model" class="model-section" aria-labelledby="model-title">
         <div class="section-heading"><h2 id="model-title">About the model</h2><p>Predicts the collector’s personal “would buy again” rating from an exterior photo.</p></div>
-        <div class="stats"><div><strong>23</strong><span>development melons</span></div><div><strong>46</strong><span>exterior photos</span></div><div><strong>1–10</strong><span>rating scale</span></div></div>
-        <div class="model-note"><svg class="icon"><use href="#info"/></svg><div><strong>Experimental model</strong><p>Preliminary average error: 1.935 points out of 10. Predicting the training average did better at 1.783 points. Final test results are not available yet.</p></div></div>
+        <div class="stats"><div><strong>29</strong><span>development melons</span></div><div><strong>58</strong><span>exterior photos</span></div><div><strong>1–10</strong><span>rating scale</span></div></div>
+        <div class="model-note"><svg class="icon"><use href="#info"/></svg><div><strong>Experimental model</strong><p>Preliminary average error: 2.034 points out of 10. Predicting the training average did better at 1.793 points. Final test results are not available yet.</p></div></div>
         <details><summary>How the model works<span>+</span></summary><div class="detail-content"><p>A frozen, pretrained MobileNetV3-Small extracts visual features from a single photo. A random forest with 300 trees uses those features to estimate the collector’s “would buy again” rating.</p><p>The prototype uses fixed settings: maximum tree depth 3, minimum 2 samples per leaf, and square-root feature selection. Predictions are rounded to whole numbers from 1 to 10.</p></div></details>
-        <details><summary>What went into training<span>+</span></summary><div class="detail-content"><p>23 independent development melons, with a whole-melon photo and field-spot photo for each. The 46 photos are not 46 independent melons.</p><p>Cut-face photos, tasting notes, sweetness scores, crunch scores, folder labels, and audio are not used as prediction inputs in this demo.</p></div></details>
-        <details><summary>How it was evaluated<span>+</span></summary><div class="detail-content"><p>Leave-one-melon-out validation: both photos of one melon are held out while the model learns from the others. This repeats for all 23 melons, and each melon has equal weight.</p><div class="table-wrap"><table><caption>Preliminary average error · lower is better</caption><thead><tr><th scope="col">Method</th><th scope="col">Error / 10</th></tr></thead><tbody><tr><td>Training average</td><td>1.783</td></tr><tr><td>Random forest</td><td>1.935</td></tr><tr><td>Ridge regression</td><td>2.739</td></tr><tr><td>Random guessing</td><td>2.926</td></tr></tbody></table></div><p>Next steps: tune at 30 development melons, then evaluate on 5 additional reserved melons at 35 total.</p></div></details>
+        <details><summary>What went into training<span>+</span></summary><div class="detail-content"><p>29 independent development melons, with a whole-melon photo and field-spot photo for each. The 58 photos are not 58 independent melons.</p><p>Cut-face photos, tasting notes, sweetness scores, crunch scores, folder labels, and audio are not used as prediction inputs in this demo.</p></div></details>
+        <details><summary>How it was evaluated<span>+</span></summary><div class="detail-content"><p>Leave-one-melon-out validation: both photos of one melon are held out while the model learns from the others. This repeats for all 29 melons, and each melon has equal weight.</p><div class="table-wrap"><table><caption>Preliminary average error · lower is better</caption><thead><tr><th scope="col">Method</th><th scope="col">Error / 10</th></tr></thead><tbody><tr><td>Training average</td><td>1.793</td></tr><tr><td>Random forest</td><td>2.034</td></tr><tr><td>Ridge regression</td><td>2.672</td></tr><tr><td>Random guessing</td><td>2.921</td></tr></tbody></table></div><p>Next steps: tune at 30 development melons, then evaluate on 5 additional reserved melons at 35 total.</p></div></details>
         <details><summary>Your photo &amp; your privacy<span>+</span></summary><div class="detail-content"><p>The photo is processed locally in your browser. It is not uploaded, saved to the training collection, or kept in a scan history. The model and its runtime download on first use, so you need an internet connection.</p><p>For an app-like shortcut on iPhone, open this website in Safari, tap Share, then Add to Home Screen.</p></div></details>
       </section>
 
